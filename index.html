@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubre qué es la inteligencia artificial, cómo funciona y sus aplicaciones en salud, educación, finanzas y más. Aprende sobre IA de forma clara y sencilla.">
+  <meta name="keywords" content="inteligencia artificial, IA, machine learning, aprendizaje automático, NLP, visión por computadora, automatización, tecnología">
+  <meta name="author" content="Colimasoft">
+  <meta property="og:title" content="Inteligencia Artificial - Guía Informativa">
+  <meta property="og:description" content="Aprende todo sobre inteligencia artificial: conceptos, aplicaciones y el futuro de la tecnología.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Inteligencia Artificial - Guía Informativa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #a5b4fc;
+      --accent: #06b6d4;
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --gradient-1: linear-gradient(135deg, #6366f1, #06b6d4);
+      --gradient-2: linear-gradient(135deg, #0f172a, #1e293b);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+    #neural-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.4;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #f1f5f9 0%, #a5b4fc 50%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 2rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--gradient-1);
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(99, 102, 241, 0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(99, 102, 241, 0.5); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 6rem 1.5rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── CARDS GRID ─── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+    .card:hover { background: var(--bg-card-hover); transform: translateY(-4px); border-color: var(--primary); }
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      background: rgba(99, 102, 241, 0.15);
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* ─── APPS GRID ─── */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .app-card:hover { background: var(--bg-card-hover); transform: translateY(-4px); }
+    .app-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .app-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .app-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ─── FAQ ─── */
+    .faq-list { max-width: 800px; display: flex; flex-direction: column; gap: 1rem; }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .faq-item.open { border-color: var(--primary); }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 1.25rem 1.5rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+    .faq-question:hover { color: var(--primary-light); }
+    .faq-icon {
+      font-size: 1.5rem;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-answer p { padding: 0 1.5rem 1.25rem; color: var(--text-muted); font-size: 0.95rem; }
+
+    /* ─── FORM ─── */
+    .form-wrapper { max-width: 560px; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus { outline: none; border-color: var(--primary); }
+    .form-group input::placeholder { color: var(--text-muted); opacity: 0.6; }
+    .form-success {
+      display: none;
+      padding: 1.5rem;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 12px;
+      color: #22c55e;
+      font-weight: 500;
+      text-align: center;
+    }
+    .form-success.visible { display: block; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .footer-copy { color: var(--text-muted); font-size: 0.875rem; }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-social { display: flex; gap: 1rem; }
+    .footer-social a {
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+    .footer-social a:hover { color: var(--primary-light); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav role="navigation" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="Inicio">AI Guide</a>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links" role="list">
+        <li><a href="#que-es">¿Qué es la IA?</a></li>
+        <li><a href="#aplicaciones">Aplicaciones</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <canvas id="neural-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <h1>El Futuro es la Inteligencia Artificial</h1>
+      <p>Descubre cómo la IA está transformando el mundo, desde la salud hasta la educación. Aprende los conceptos clave de forma clara y sencilla.</p>
+      <a href="#que-es" class="btn btn-primary">Explorar el Futuro &#8595;</a>
+    </div>
+  </section>
+
+  <!-- QUÉ ES LA IA -->
+  <section id="que-es">
+    <div class="container">
+      <span class="section-label fade-in">Fundamentos</span>
+      <h2 class="section-title fade-in">¿Qué es la Inteligencia Artificial?</h2>
+      <p class="section-desc fade-in">La inteligencia artificial es una rama de la informática que busca crear sistemas capaces de realizar tareas que normalmente requieren inteligencia humana: aprender, razonar, percibir y tomar decisiones.</p>
+      <div class="cards-grid">
+        <article class="card fade-in">
+          <div class="card-icon" aria-hidden="true">&#129302;</div>
+          <h3>Aprendizaje Automático</h3>
+          <p>Algoritmos que aprenden de datos sin ser programados explícitamente. Detectan patrones, hacen predicciones y mejoran con la experiencia acumulada.</p>
+        </article>
+        <article class="card fade-in">
+          <div class="card-icon" aria-hidden="true">&#128172;</div>
+          <h3>Procesamiento del Lenguaje Natural</h3>
+          <p>Permite a las máquinas entender, interpretar y generar lenguaje humano. Es la tecnología detrás de los asistentes virtuales y los traductores automáticos.</p>
+        </article>
+        <article class="card fade-in">
+          <div class="card-icon" aria-hidden="true">&#128065;</div>
+          <h3>Visión por Computadora</h3>
+          <p>Sistemas que interpretan imágenes y videos como lo haría un humano. Se usa en reconocimiento facial, diagnóstico médico por imagen y vehículos autónomos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- APLICACIONES -->
+  <section id="aplicaciones" style="background: var(--bg-card);">
+    <div class="container">
+      <span class="section-label fade-in">Impacto Real</span>
+      <h2 class="section-title fade-in">Aplicaciones de la IA</h2>
+      <p class="section-desc fade-in">La inteligencia artificial ya está presente en nuestra vida cotidiana, transformando industrias completas.</p>
+      <div class="apps-grid">
+        <article class="app-card fade-in">
+          <span class="app-emoji" aria-hidden="true">&#127973;</span>
+          <h3>Salud</h3>
+          <p>Diagnóstico temprano de enfermedades, descubrimiento de fármacos y medicina personalizada basada en datos del paciente.</p>
+        </article>
+        <article class="app-card fade-in">
+          <span class="app-emoji" aria-hidden="true">&#127891;</span>
+          <h3>Educación</h3>
+          <p>Tutorías personalizadas, evaluación adaptativa y contenido educativo que se ajusta al ritmo de cada estudiante.</p>
+        </article>
+        <article class="app-card fade-in">
+          <span class="app-emoji" aria-hidden="true">&#128176;</span>
+          <h3>Finanzas</h3>
+          <p>Detección de fraudes, análisis de mercados, trading algorítmico y evaluación automatizada de riesgos crediticios.</p>
+        </article>
+        <article class="app-card fade-in">
+          <span class="app-emoji" aria-hidden="true">&#9881;&#65039;</span>
+          <h3>Automatización</h3>
+          <p>Procesos industriales inteligentes, chatbots de atención al cliente y automatización de tareas repetitivas en oficinas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <span class="section-label fade-in">Resolvemos Dudas</span>
+      <h2 class="section-title fade-in">Preguntas Frecuentes</h2>
+      <p class="section-desc fade-in">Las dudas más comunes sobre inteligencia artificial respondidas de forma simple.</p>
+      <div class="faq-list">
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            ¿La IA va a reemplazar todos los trabajos?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" role="region">
+            <p>No. La IA automatiza tareas repetitivas, pero crea nuevos roles y amplifica capacidades humanas. Profesiones que requieren creatividad, empatía y pensamiento crítico seguirán siendo esencialmente humanas. La clave está en adaptarse y aprender a trabajar junto a la IA.</p>
+          </div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            ¿Cuál es la diferencia entre IA y un algoritmo?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" role="region">
+            <p>Un algoritmo es un conjunto fijo de instrucciones. La IA, en cambio, puede aprender de datos, adaptarse a nuevos escenarios y mejorar con el tiempo sin intervención humana directa. Todos los sistemas de IA usan algoritmos, pero no todos los algoritmos son IA.</p>
+          </div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            ¿Es segura la inteligencia artificial?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" role="region">
+            <p>La IA es una herramienta y su seguridad depende de cómo se diseñe y se use. Existen riesgos como sesgos algorítmicos y privacidad de datos, pero también marcos regulatorios y principios éticos que guían su desarrollo responsable. La transparencia y la supervisión humana son fundamentales.</p>
+          </div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            ¿Cómo aprende la IA?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" role="region">
+            <p>Los modelos de IA se entrenan con grandes cantidades de datos. Identifican patrones y correlaciones en esos datos, y luego usan esos patrones para hacer predicciones o decisiones sobre datos nuevos. Este proceso se llama aprendizaje automático.</p>
+          </div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            ¿Puedo empezar a usar IA sin ser programador?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" role="region">
+            <p>Sí. Existen muchas herramientas de IA accesibles para usuarios no técnicos: asistentes de escritura, generadores de imágenes, analizadores de datos y más. Comprender los conceptos básicos te permite aprovechar estas herramientas de manera más efectiva.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" style="background: var(--bg-card);">
+    <div class="container">
+      <span class="section-label fade-in">Mantente Informado</span>
+      <h2 class="section-title fade-in">Suscríbete al Boletín</h2>
+      <p class="section-desc fade-in">Recibe las últimas noticias y tendencias de inteligencia artificial directamente en tu correo.</p>
+      <div class="form-wrapper fade-in">
+        <form id="subscribe-form" novalidate>
+          <div class="form-group">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" placeholder="Tu nombre completo" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="email">Correo Electrónico</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required autocomplete="email">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Mantente Informado &#8594;</button>
+        </form>
+        <div class="form-success" id="form-success" role="alert">
+          ¡Gracias por suscribirte! Pronto recibirás nuestras novedades.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2026 AI Guide. Todos los derechos reservados.</p>
+      <ul class="footer-links" role="list">
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#">Política de Privacidad</a></li>
+        <li><a href="#">Términos de Uso</a></li>
+      </ul>
+      <div class="footer-social">
+        <a href="#" aria-label="Twitter">&#120143;</a>
+        <a href="#" aria-label="GitHub">&#128187;</a>
+        <a href="#" aria-label="LinkedIn">&#128279;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ─── NEURAL NETWORK CANVAS ─── */
+    (function() {
+      const canvas = document.getElementById('neural-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, nodes = [], mouse = { x: -1000, y: -1000 };
+      const NODE_COUNT = 80;
+      const MAX_DIST = 150;
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+      function init() {
+        resize();
+        nodes = [];
+        for (let i = 0; i < NODE_COUNT; i++) {
+          nodes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.8,
+            vy: (Math.random() - 0.5) * 0.8,
+            r: Math.random() * 2 + 1
+          });
+        }
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > w) a.vx *= -1;
+          if (a.y < 0 || a.y > h) a.vy *= -1;
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dx = a.x - b.x, dy = a.y - b.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < MAX_DIST) {
+              const alpha = (1 - dist / MAX_DIST) * 0.3;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = `rgba(99, 102, 241, ${alpha})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+          const dxm = a.x - mouse.x, dym = a.y - mouse.y;
+          const dm = Math.sqrt(dxm * dxm + dym * dym);
+          if (dm < 200) {
+            const alpha = (1 - dm / 200) * 0.6;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(165, 180, 252, 0.7)';
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize', resize);
+      canvas.addEventListener('mousemove', e => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      canvas.addEventListener('mouseleave', () => { mouse.x = -1000; mouse.y = -1000; });
+      init();
+      draw();
+    })();
+
+    /* ─── NAV SCROLL ─── */
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* ─── MOBILE NAV ─── */
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ─── FAQ ACCORDION ─── */
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    /* ─── FORM ─── */
+    document.getElementById('subscribe-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email');
+      const name = document.getElementById('name');
+      if (!name.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        email.style.borderColor = '#ef4444';
+        return;
+      }
+      email.style.borderColor = '';
+      this.style.display = 'none';
+      document.getElementById('form-success').classList.add('visible');
+    });
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    /* ─── ACTIVE NAV LINK ─── */
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+      });
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+</body>
+</html>
