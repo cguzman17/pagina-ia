@@ -1,0 +1,37 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "linear-resolver": {
+      "description": "Resuelve issues de Linear: crea rama, implementa la solucion y hace commit",
+      "mode": "subagent",
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "ask",
+          "git *": "allow",
+          "git checkout *": "allow",
+          "git branch *": "allow",
+          "git status*": "allow",
+          "git diff*": "allow",
+          "git log*": "allow"
+        },
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "skill": "allow",
+        "todowrite": "allow"
+      }
+    }
+  },
+  "command": {
+    "resolve": {
+      "description": "Resuelve una issue de Linear: crea rama, implementa y hace commit",
+      "agent": "linear-resolver",
+      "subtask": true,
+      "template": "Resuelve la issue de Linear con ID: $ARGUMENTS\n\n## Instrucciones\n\n1. Usa las herramientas de Linear MCP para obtener los detalles completos de la issue \"$ARGUMENTS\"\n2. Crea una rama de git con el formato feat/{id}-slug-del-titulo\n3. Investiga la estructura del proyecto existente\n4. Implementa la solucion descrita en la issue\n5. Haz commit siguiendo el estandar Conventional Commits\n6. Reporta el resultado\n\n## Contexto del proyecto\n!`git log --oneline -5`\n!`git status`\n\n## Estructura actual\n!`dir /b`"
+    }
+  }
+}
