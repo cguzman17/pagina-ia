@@ -1,0 +1,42 @@
+# Conventional Commits - Configuracion
+# Edita este archivo para personalizar las reglas de validacion
+
+# Tipos permitidos (uno por linea)
+TYPES=(
+  feat
+  fix
+  docs
+  style
+  refactor
+  perf
+  test
+  build
+  ci
+  chore
+  revert
+)
+
+# Descripcion minima en caracteres
+MIN_LENGTH=1
+
+# Descripcion maxima en caracteres (0 = sin limite)
+MAX_LENGTH=0
+
+# Requiere que la descripcion empiece en minuscula
+LOWERCASE_START=true
+
+# Requiere que la descripcion NO termine con punto
+NO_TRAILING_PERIOD=true
+
+# Permitir merge commits (formato: Merge ...)
+ALLOW_MERGES=true
+
+# Permitir breaking changes con ! (feat!: ...)
+ALLOW_BREAKING=true
+
+# Personalizar mensajes de error
+MSG_INVALID_FORMAT="El mensaje de commit no cumple Conventional Commits"
+MSG_LOWERCASE="La descripcion debe comenzar en minuscula"
+MSG_TRAILING_PERIOD="La descripcion no debe terminar con punto"
+MSG_TOO_SHORT="La descripcion es demasiado corta (minimo $MIN_LENGTH caracteres)"
+MSG_TOO_LONG="La descripcion es demasiado larga (maximo $MAX_LENGTH caracteres)"
