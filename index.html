@@ -49,9 +49,9 @@
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(220, 38, 38, 0.95);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(185, 28, 28, 0.5);
       transition: box-shadow 0.3s;
     }
     nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
@@ -74,14 +74,14 @@
     }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a {
-      color: var(--text-muted);
+      color: rgba(255, 255, 255, 0.85);
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 500;
       transition: color 0.2s;
     }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); }
-    .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+    .nav-links a:hover, .nav-links a.active { color: #ffffff; }
+    .nav-toggle { display: none; background: none; border: none; color: #ffffff; font-size: 1.5rem; cursor: pointer; }
 
     /* ─── HERO ─── */
     .hero {
@@ -322,12 +322,12 @@
         top: 64px;
         left: 0;
         right: 0;
-        background: rgba(15, 23, 42, 0.95);
+        background: rgba(220, 38, 38, 0.98);
         backdrop-filter: blur(12px);
         flex-direction: column;
         padding: 1.5rem;
         gap: 1rem;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid rgba(185, 28, 28, 0.5);
       }
       .nav-links.open { display: flex; }
       .nav-toggle { display: block; }
